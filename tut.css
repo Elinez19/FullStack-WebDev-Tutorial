@@ -1,0 +1,10 @@
+.container {
+  background: linear-gradient(to bottom, #00ff87, #60efff);
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+}
+
+.container h2 {
+  color: #333;
+}
