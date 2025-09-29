@@ -1,3 +1,4 @@
+"use strict";
 // What is javascript?
 // Javascript is a programming language that helps add interactivity to your website.
 // How does javascript work?
@@ -209,24 +210,24 @@
 // 3. else if statement: is used to execute a block of code if a condition is met and another condition is not met
 
 // Template literal(``): is used to create a template for a string. it is a string that contains one or more placeholders. the placeholders are replaced with the values of the variables.
-let name = "Elijah";
-let hasDriversLicense = false;
-let hasPassport = false;
-let isAdult = true;
+// let name = "Elijah";
+// let hasDriversLicense = false;
+// let hasPassport = false;
+// let isAdult = true;
 
-if (hasDriversLicense) {
-  console.log(`${name} is eligible to drive `);
-} else if (hasPassport || isAdult) {
-  console.log(`${name} is still eligible to drive with a passport or an adult`);
-} else if (hasPassport || isAdult || hasDriversLicense) {
-  console.log(
-    `${name} is still eligible to drive with a passport or a drivers license or an adult`
-  );
-} else {
-  console.log(
-    `${name} is not eligible to drive without a passport or a drivers license or an adult`
-  );
-}
+// if (hasDriversLicense) {
+//   console.log(`${name} is eligible to drive `);
+// } else if (hasPassport || isAdult) {
+//   console.log(`${name} is still eligible to drive with a passport or an adult`);
+// } else if (hasPassport || isAdult || hasDriversLicense) {
+//   console.log(
+//     `${name} is still eligible to drive with a passport or a drivers license or an adult`
+//   );
+// } else {
+//   console.log(
+//     `${name} is not eligible to drive without a passport or a drivers license or an adult`
+//   );
+// }
 
 // if (hasDriversLicense) {
 //   console.log(name + " " + " is eligible to drive");
@@ -695,15 +696,164 @@ GOOD LUCK 😀
 // Syntax: const objectName = {key1: value1, key2: value2, key3: value3, ...};
 // objectName is the name of the object.
 // key is the name of the property and value is the value of the property.
-
+// methods are functions that are associated with the object.
+// the this keyword is a reference to the object.
+` `;
 const elijahBio = {
   firstName: "Elijah",
   lastName: "Ndenwa",
-  age: 20,
+  birthYear: 1990,
   friends: ["John", "Jane", "Jim", "Jill", "Jack"],
+  calcAge: function () {
+    return 2025 - this.birthYear;
+  },
+  getSummary: function () {
+    return `${this.firstName} ${
+      this.lastName
+    } is ${this.calcAge()} years old and has ${
+      this.friends.length
+    } friends and is friends with 
+    ${this.friends[0]}, ${this.friends[1]}, ${this.friends[2]}, ${
+      this.friends[3]
+    }, ${this.friends[4]}`;
+  },
 };
 
 // How to access the properties of an object: object Name + dot + property name
-console.log(elijahBio.firstName, elijahBio.lastName, elijahBio.age, elijahBio.friends[0], elijahBio.friends[1], elijahBio.friends[2], elijahBio.friends[3], elijahBio.friends[4]);
+console.log(
+  elijahBio.firstName,
+  elijahBio.lastName,
+  elijahBio.age,
+  elijahBio.friends[0],
+  elijahBio.friends[1],
+  elijahBio.friends[2],
+  elijahBio.friends[3],
+  elijahBio.friends[4]
+);
 
-console.log(`${elijahBio.firstName} ${elijahBio.lastName} is ${elijahBio.age} years old and has ${elijahBio.friends.length} friends and is friends with ${elijahBio.friends[0]}, ${elijahBio.friends[1]}, ${elijahBio.friends[2]}, ${elijahBio.friends[3]}, ${elijahBio.friends[4]}`);
+// console.log(
+//   `${elijahBio.firstName} ${
+//     elijahBio.lastName
+//   } is ${elijahBio.calcAge()} years old and has ${
+//     elijahBio.friends.length
+//   } friends and is friends with ${elijahBio.friends[0]}, ${
+//     elijahBio.friends[1]
+//   }, ${elijahBio.friends[2]}, ${elijahBio.friends[3]}, ${elijahBio.friends[4]}`
+// );
+
+console.log(elijahBio.getSummary());
+
+///////////////////////////////////////
+// Coding Exercise #7
+/*
+Let's go back to Mark and John comparing their BMIs! This time, let's use objects to implement the calculations! Remember: BMI = mass / height ** 2 = mass / (height * height). (mass in kg and height in meter)
+
+1. For each of them, create an object with properties for their full name, mass, and height (Mark Miller and John Smith)
+2. Create a 'calcBMI' method on each object to calculate the BMI (the same method on both objects). Store the BMI value to a property, and also return it from the method.
+3. Log to the console who has the higher BMI, together with the full name and the respective BMI. Example: "John Smith's BMI (28.3) is higher than Mark Miller's (23.9)!"
+
+TEST DATA: Marks weights 78 kg and is 1.69 m tall. John weights 92 kg and is 1.95 m tall.
+
+GOOD LUCK 😀
+*/
+
+const mark = {
+  fullName: "Mark Miller",
+  mass: 78,
+  height: 1.69,
+  calcBMI: function () {
+    return this.mass / this.height ** 2;
+  },
+};
+
+const john = {
+  fullName: "John Smith",
+  mass: 92,
+  height: 1.95,
+  calcBMI: function () {
+    return this.mass / this.height ** 2;
+  },
+};
+
+console.log(mark.calcBMI(), john.calcBMI());
+
+if (mark.calcBMI() > john.calcBMI()) {
+  console.log(
+    `${mark.fullName}'s BMI (${mark.calcBMI()}) is higher than ${
+      john.fullName
+    }'s BMI (${john.calcBMI()})!`
+  );
+} else {
+  console.log(
+    `${john.fullName}'s BMI (${john.calcBMI()}) is higher than ${
+      mark.fullName
+    }'s BMI (${mark.calcBMI()})!`
+  );
+}
+
+// Scope: is the context in which a variable is declared. it is the environment in which a variable is declared. it determines the visibility and accessibility of a variable.
+// Javascript variables have three types of scope:
+// 1. Global scope: variables declared outside of any function or block. block is any code inside {}. these variables are accessible everywhere in the code.
+// 2. Function scope: variables declared inside a function. these variables are accessible only inside the function.
+// 3. Block scope: variables declared inside a block. these variables are accessible only inside the block.
+
+// const globalScope = "global scope";
+
+// if(true){
+//   const blockScope = "block scope";
+//   console.log(blockScope);
+// }
+
+// console.log(globalScope);
+// console.log(blockScope);
+
+// hoisting: is when a variable is used before it is declared.
+
+// console.log(carName);
+
+// let carName = "Toyota";
+// carName = "Ford";
+// console.log(carName);
+
+// const carName2 = "Toyota";
+// carName2 = "Ford";
+
+///////////////////////////////////////
+// Iteration: is the process of repeating a block of code a certain number of times.
+// loop: is a block of code that is repeated a certain number of times.
+// types of loop:
+// 1. for loop: is a loop that is used to repeat a block of code a certain number of times.
+
+// console.log(1);
+// console.log(2);
+// console.log(3);
+// console.log(4);
+// console.log(5);
+// console.log(6);
+// console.log(7);
+// console.log(8);
+// console.log(9);
+// console.log(10);
+
+// for (let i = 1; i <=10; i ++){
+//   console.log(i)
+// }
+
+// for(let rep = 1; rep <=10; rep ++){
+//   console.log(`Lifting weights repetition ${rep}`)
+// }
+
+///////////////////////////////////////
+// Looping Arrays, Breaking and Continuing
+
+// const elijahFriends = ["John", "Jane", "Jim", "Jill", "Jack"];
+
+// for (let friend = 0; friend < elijahFriends.length; friend++) {
+//   console.log(`${elijahFriends[friend]} is my friend`);
+// }
+
+// looping backwards
+
+// for (let friend = elijahFriends.length - 1; friend >= 0; friend--) {
+//   console.log(`${elijahFriends[friend]} is my friend`);
+// }
